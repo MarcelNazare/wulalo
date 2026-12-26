@@ -1,0 +1,19 @@
+.problem-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; margin-bottom: 56px; }
+.problem-lead { display: grid; gap: 14px; color: var(--muted); }
+.problem-lead p:first-child { color: var(--text); font-size: 1.15rem; }
+.problem-lead a { color: var(--muted); font-size: 0.85rem; text-underline-offset: 3px; justify-self: start; }
+.problem-lead a:hover { color: var(--text); }
+.problem-cols, .problem-list li { display: grid; grid-template-columns: 170px minmax(0, 1fr) 80px minmax(0, 1fr); gap: 28px; align-items: center; }
+.problem-cols { color: var(--muted); font-size: 0.85rem; padding-bottom: 10px; }
+.problem-list li { padding: 28px 0; border-top: 1px solid var(--line); }
+.problem-list li:last-child { border-bottom: 1px solid var(--line); }
+.problem-list h3 { font: 600 1.35rem var(--display); }
+.problem-list .today { color: var(--muted); }
+.problem-list svg { width: 80px; height: 12px; fill: none; stroke: var(--teal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.problem-list .plan { font-size: 1.1rem; }
+@media (max-width: 900px) {
+  .problem-top { grid-template-columns: minmax(0, 1fr); }
+  .problem-cols { display: none; }
+  .problem-list li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .problem-list svg { transform: rotate(90deg); width: 34px; justify-self: start; }
+}

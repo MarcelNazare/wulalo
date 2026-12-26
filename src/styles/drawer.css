@@ -1,0 +1,14 @@
+.scrim { position: fixed; inset: 0; z-index: 70; background: rgba(3, 4, 7, 0.7); }
+.drawer { position: fixed; z-index: 71; top: 0; bottom: 0; right: 0; width: min(460px, 100%); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-left: 1px solid var(--line); padding: 26px; }
+.drawer-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 24px; }
+.drawer-head h2 { font: 700 1.7rem/1.15 var(--display); }
+.drawer-head button { color: var(--muted); min-height: 32px; }
+.field { display: grid; gap: 6px; margin-bottom: 16px; }
+.field label { font-size: 0.88rem; font-weight: 600; }
+.field input, .field select, .field textarea { width: 100%; background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; font-size: 16px; }
+.field [aria-invalid='true'] { border-color: var(--amber); }
+.error { color: var(--amber); font-size: 0.84rem; }
+.drawer .btn-primary { width: 100%; margin-top: 8px; }
+.done h3 { font: 600 1.3rem var(--display); margin-bottom: 8px; }
+.done p { color: var(--muted); margin-bottom: 24px; }
+.drawer-note { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }

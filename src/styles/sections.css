@@ -1,0 +1,30 @@
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+.case { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 32px 28px; transform-style: preserve-3d; }
+.tilt-glow { position: absolute; inset: 0; pointer-events: none; }
+.case-icon { position: relative; width: 112px; height: 90px; margin-bottom: 28px; overflow: visible; }
+.case-icon path { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.case-icon circle { fill: var(--teal); filter: drop-shadow(0 0 6px var(--teal)); }
+.case h3 { position: relative; font: 600 1.45rem/1.2 var(--display); margin-bottom: 12px; }
+.case p { position: relative; color: var(--muted); font-size: 0.97rem; }
+
+.trust { border-block: 1px solid var(--line); background: var(--surface); }
+.trust-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+.checks li { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.checks li:first-child { padding-top: 0; }
+.checks svg { flex: none; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.checks h3 { font: 600 1.15rem var(--body); }
+.checks p { color: var(--muted); font-size: 0.97rem; }
+
+.closing { position: relative; overflow: clip; padding-top: clamp(100px, 14vw, 190px); }
+.closing-rails { position: absolute; left: 0; top: 0; width: 100%; height: 75%; opacity: 0.28; pointer-events: none; }
+.closing-rails path { fill: none; stroke: var(--teal); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.closing-rails path:nth-child(2) { stroke: var(--amber); }
+.closing-rails path:nth-child(3) { stroke: var(--violet); }
+.closing-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
+.closing-title { font-size: clamp(2.4rem, 7.4vw, 6rem); text-shadow: 0 2px 24px var(--canvas); }
+.footer { position: relative; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 40px; border-top: 1px solid var(--line); margin-top: 120px; padding-block: 28px 40px; font: 700 1.1rem var(--display); }
+.footer small { font: 400 0.82rem var(--body); color: var(--muted); max-width: 62ch; }
+@media (max-width: 900px) {
+  .cases, .trust-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.closing-sub { color: var(--muted); font-size: 1.1rem; margin-bottom: -16px; }
