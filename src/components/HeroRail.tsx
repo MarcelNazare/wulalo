@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useAnimationFrame, useInView, useReducedMotion } from 'motion/react';
 import { destinations, railNodes, sources } from '../content';
 import { useMediaQuery } from '../lib/hooks';
-import { quote, RATE, zar, zmw } from '../lib/quote';
+import { quote, usd, zmw } from '../lib/quote';
 
 type Pt = [number, number];
 type Layout = { w: number; h: number; vertical: boolean; src: Pt[]; nodes: Pt[]; dst: Pt[] };
@@ -38,7 +38,7 @@ export function HeroRail() {
   const narrow = useMediaQuery('(max-width: 760px)');
   const L = narrow ? TALL : WIDE;
   const reduced = useReducedMotion();
-  const q = quote(2000);
+  const q = quote(100, 'ZW');
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const inView = useInView(wrapRef, { amount: 0.15 });
@@ -105,7 +105,7 @@ export function HeroRail() {
 
   const converted = leg >= 2;
   const paid = leg === 4;
-  const label = converted ? zmw(q.receive) : zar(q.send);
+  const label = converted ? zmw(q.receive) : usd(q.send);
   const tone = paid ? 'var(--teal)' : converted ? 'var(--amber)' : 'var(--text)';
   const live = Math.min(leg, 3);
   const shown = picked ?? live;
@@ -122,7 +122,7 @@ export function HeroRail() {
     <div className="instrument" ref={wrapRef}>
       <div className="instrument-head mono">
         <span>Example transfer to {destinations[route.d]}</span>
-        <span className="rate">Example rate: 1 ZAR = {RATE.toFixed(4)} ZMW</span>
+        <span className="rate">Example rate: 1 USD = {q.corridor.rate.toFixed(2)} ZMW</span>
       </div>
 
       <svg viewBox={`0 0 ${L.w} ${L.h}`} className={L.vertical ? 'rail-svg tall' : 'rail-svg'} role="group" aria-label="Money flow: collect, convert, screen, pay out">

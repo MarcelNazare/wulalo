@@ -67,7 +67,7 @@ export const CORRIDORS: Record<CorridorCode, CorridorConfig> = {
     sampleProvider: 'ECOCASH',
     sampleMsisdn: '+263770000000',
     providers: ['ECOCASH', 'ONEMONEY', 'INNBUCKS', 'BANK'],
-    comparisonNote: 'Planned pricing and an example USD → ZMW rate, not a quote. Most cross-border student transfers from Zimbabwe fund in USD rather than ZWG; sourceCurrency accepts either.',
+    comparisonNote: 'Planned first route. Illustrative USD → ZMW rate, not a quote. Most cross-border student transfers from Zimbabwe fund in USD rather than ZWG; sourceCurrency accepts either.',
   },
   BW: {
     code: 'BW',
@@ -132,8 +132,8 @@ export const CORRIDORS: Record<CorridorCode, CorridorConfig> = {
 };
 
 export const CORRIDOR_LIST: CorridorConfig[] = [
-  CORRIDORS.ZA,
   CORRIDORS.ZW,
+  CORRIDORS.ZA,
   CORRIDORS.BW,
   CORRIDORS.SZ,
   CORRIDORS.LS,
@@ -141,8 +141,8 @@ export const CORRIDOR_LIST: CorridorConfig[] = [
 
 const cents = (n: number) => Math.round(n * 100) / 100;
 
-export function quote(send: number, code: CorridorCode = 'ZA') {
-  const c = CORRIDORS[code] ?? CORRIDORS.ZA;
+export function quote(send: number, code: CorridorCode = 'ZW') {
+  const c = CORRIDORS[code] ?? CORRIDORS.ZW;
   const fee = cents(send * FEE_PCT);
   const margin = cents(send * c.fxMarginPct);
   const converted = cents(send - fee - margin);
@@ -165,5 +165,6 @@ export function quote(send: number, code: CorridorCode = 'ZA') {
 const fmt = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const amount = (n: number) => fmt.format(n);
 export const zar = (n: number) => `R${fmt.format(n)}`;
+export const usd = (n: number) => `$${fmt.format(n)}`;
 export const zmw = (n: number) => `K${fmt.format(n)}`;
 export const formatSource = (n: number, code: CorridorCode) => `${(CORRIDORS[code] ?? CORRIDORS.ZA).symbol}${fmt.format(n)}`;

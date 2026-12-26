@@ -36,12 +36,12 @@ export function ConnectVisual() {
 }
 
 const categories = ['Tuition', 'Food', 'Data', 'Transport'];
-const start = quote(2000).receive;
+const start = quote(100, 'ZW').receive;
 
 export function WalletVisual() {
   const [balance, setBalance] = useState(start);
   const [on, setOn] = useState<Record<string, boolean>>({ Tuition: true, Food: true, Data: true, Transport: false });
-  const [note, setNote] = useState('Received from South Africa');
+  const [note, setNote] = useState('Received from Zimbabwe');
 
   const move = (to: string) => {
     if (balance < 500) {

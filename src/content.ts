@@ -1,6 +1,6 @@
 /** All marketing copy and product facts live here, so wording can change without touching components. */
 
-export const status = { corridor: 'ZA · ZW · BW · SZ · LS → ZMW', state: 'Coming soon' };
+export const status = { corridor: 'ZW · ZA · BW · SZ · LS → ZMW', state: 'Coming soon' };
 
 export const navLinks = [
   { label: 'Connect API', target: 'api' },
@@ -12,14 +12,14 @@ export const navLinks = [
 
 export const hero = {
   lines: ['Money shouldn’t shrink', 'on the way to campus.'],
-  sub: 'Thousands of students from South Africa, Zimbabwe, Botswana, Eswatini, and Lesotho study at Zambian universities—yet sending tuition and living money still loses 10% or more in fees and hidden exchange rates. Wulalo is building one API and wallet that collect locally back home, show every charge up front, and pay straight into Zambian mobile money or a bank.',
+  sub: 'Thousands of students from Zimbabwe, South Africa, Botswana, Eswatini, and Lesotho study at Zambian universities—yet sending tuition and living money from home still loses 10% or more in fees and hidden exchange rates. Wulalo is building one API and wallet that collect locally back home—starting with Zimbabwe—show every charge up front, and pay straight into Zambian mobile money or a bank.',
   stage: 'An idea in progress. Nothing is live yet.',
 };
 
 export const problem = {
   lines: ['The problem is not', 'just the price.'],
   lead: 'Zambia has become a major regional hub for higher education. Families across Southern Africa send money to Zambia every term for fees, rent and upkeep—through routes that are expensive, opaque and slow.',
-  stat: 'Zambia’s Higher Education Authority tracks 26,503 active foreign students out of ~189,840 enrolments (about 14%, or 1 in 7 students) across recognized institutions. On the South Africa to Zambia corridor alone, the World Bank put the average cost of sending USD 200 at 14.7% in Q3 2025.',
+  stat: 'Zambia’s Higher Education Authority tracks 26,503 active foreign students out of ~189,840 enrolments (about 14%, or 1 in 7 students) across recognized institutions. Across the region, sending money across borders stays expensive—for example, the World Bank put the average cost of sending USD 200 from South Africa to Zambia at 14.7% in Q3 2025.',
   source: { label: 'Zambia Higher Education Authority (NSD) & World Bank RPW', url: 'https://hea.org.zm/' },
   rows: [
     { area: 'Price', today: 'The cost is split between a transfer fee and a marked-up exchange rate—and CMA senders from Eswatini and Lesotho still pay high flat fees even with 1:1 parity to the rand.', plan: 'Every fee and FX margin on separate lines before anyone pays, with zero extra peg margin on SZL and LSL.' },
@@ -35,7 +35,7 @@ export const headings = {
   api: ['Know what lands in ZMW', 'before you send.'],
   apiSub: 'Choose a sending country and type an amount to see what arrives in Zambian Kwacha at our planned pricing. The draft API returns the same figures.',
   corridors: ['Where families send from'],
-  corridorsSub: 'Five Southern African sending markets, one destination: Zambian Kwacha. Families pay through the wallet or bank they already use—EFT and cards (South Africa); EcoCash, InnBucks and OneMoney (Zimbabwe); Orange Money and MyZaka (Botswana); MTN MoMo and eMali (Eswatini); and M-Pesa and EcoCash (Lesotho)—and students receive straight into MTN MoMo, Airtel Money, Zamtel or a Zambian bank.',
+  corridorsSub: 'Five Southern African sending markets, one destination: Zambian Kwacha. Starting with Zimbabwe, families pay through the wallet or bank they already use—EcoCash, InnBucks and OneMoney (Zimbabwe); EFT and cards (South Africa); Orange Money and MyZaka (Botswana); MTN MoMo and eMali (Eswatini); and M-Pesa and EcoCash (Lesotho)—and students receive straight into MTN MoMo, Airtel Money, Zamtel or a Zambian bank.',
   cases: ['Where it helps first'],
   trust: ['How we plan to', 'protect your money'],
   closing: ['Tuition and upkeep', 'should take minutes,', 'not days.'],
@@ -47,22 +47,22 @@ export const destinations = ['MTN MoMo', 'Airtel Money', 'Zamtel', 'Bank'] as co
 
 export const corridorRows = [
   {
-    code: 'ZA',
-    origin: 'South Africa',
-    currency: 'ZAR',
-    fx: 'Floating vs ZMW',
-    rails: 'Bank / EFT, Card, Instant Wallet',
-    note: 'Launching first; World Bank average cost on USD 200 to Zambia was 14.7% in Q3 2025.',
-    providers: 'EFT, CARD, BANK',
-  },
-  {
     code: 'ZW',
     origin: 'Zimbabwe',
     currency: 'USD / ZWG',
     fx: 'USD-settled / cross-rate to ZMW',
     rails: 'EcoCash, InnBucks, OneMoney, Bank',
-    note: 'Majority of cross-border transfers fund from USD wallets rather than local currency.',
+    note: 'Launching first; majority of cross-border student transfers fund from USD wallets rather than local currency.',
     providers: 'ECOCASH, ONEMONEY, INNBUCKS, BANK',
+  },
+  {
+    code: 'ZA',
+    origin: 'South Africa',
+    currency: 'ZAR',
+    fx: 'Floating vs ZMW',
+    rails: 'Bank / EFT, Card, Instant Wallet',
+    note: 'High remittance friction; World Bank average cost on USD 200 to Zambia was 14.7% in Q3 2025.',
+    providers: 'EFT, CARD, BANK',
   },
   {
     code: 'BW',
@@ -94,7 +94,7 @@ export const corridorRows = [
 ] as const;
 
 export const railNodes = [
-  { id: 'collect', name: 'Collect', text: 'Funds arrive from a local bank, card or wallet in ZA, ZW, BW, SZ or LS.' },
+  { id: 'collect', name: 'Collect', text: 'Funds arrive from a local bank, card or wallet in ZW, ZA, BW, SZ or LS.' },
   { id: 'fx', name: 'FX', text: 'One rate into ZMW is quoted, with the fee and FX margin on separate lines.' },
   { id: 'screen', name: 'Screen', text: 'KYC, AML and sanctions checks run in line, tiered by risk.' },
   { id: 'payout', name: 'Payout', text: 'Kwacha routes straight to MTN MoMo, Airtel Money, Zamtel or a Zambian bank.' },
@@ -113,7 +113,7 @@ export const products = {
   connect: {
     name: 'Wulalo Connect',
     audience: 'For Zambian universities, schools, employers and platforms',
-    text: 'Your student portal should be able to collect tuition from South Africa, Zimbabwe, Botswana, Eswatini and Lesotho without five separate providers. Connect is our planned API: one integration to collect locally across the region and settle in Kwacha.',
+    text: 'Your student portal should be able to collect tuition from Zimbabwe, South Africa, Botswana, Eswatini and Lesotho without five separate providers. Connect is our planned API: one integration to collect locally across the region and settle in Kwacha.',
     points: ['Match every cross-border payment directly to a student ID', 'Hear about every change of status through webhooks', 'Quote, collect regionally and settle into ZMW through one contract'],
     cta: 'See the draft API',
   },
@@ -144,11 +144,11 @@ export const disclaimer =
 
 export const waitlist = {
   lines: ['Tell us where', 'you send from.'],
-  sub: 'Join the waiting list and pick the route you need to Zambia. It helps us decide which sending market to open after South Africa.',
+  sub: 'Join the waiting list and pick the route you need to Zambia. It helps us decide which sending market to open after Zimbabwe.',
   roles: ['Student in Zambia', 'Parent or sponsor', 'University or school', 'Developer or business'],
   routes: [
-    'South Africa to Zambia (ZAR → ZMW) — First route',
-    'Zimbabwe to Zambia (USD / ZWG → ZMW)',
+    'Zimbabwe to Zambia (USD / ZWG → ZMW) — First route',
+    'South Africa to Zambia (ZAR → ZMW)',
     'Botswana to Zambia (BWP → ZMW)',
     'Eswatini to Zambia (SZL → ZMW)',
     'Lesotho to Zambia (LSL → ZMW)',

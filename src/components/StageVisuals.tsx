@@ -1,9 +1,9 @@
 import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { stages, destinations } from '../content';
-import { amount, quote, RATE, zar, zmw } from '../lib/quote';
+import { amount, quote, usd, zmw } from '../lib/quote';
 
-const q = quote(2000);
+const q = quote(100, 'ZW');
 
 function Rows({ active, rows }: { active: boolean; rows: { key: string; left: ReactNode; right: ReactNode; tone?: string }[] }) {
   return (
@@ -28,15 +28,15 @@ export function StageVisual({ id, active }: { id: (typeof stages)[number]['id'];
   switch (id) {
     case 'collection':
       return <Rows active={active} rows={[
-        { key: 'b', left: 'Bank debit', right: zar(q.send), tone: 'hi' },
-        { key: 'c', left: 'Card', right: 'also accepted' },
-        { key: 'w', left: 'Wallet', right: 'also accepted' },
+        { key: 'b', left: 'EcoCash (USD)', right: usd(q.send), tone: 'hi' },
+        { key: 'c', left: 'InnBucks / OneMoney', right: 'also accepted' },
+        { key: 'w', left: 'Card / Bank', right: 'also accepted' },
       ]} />;
     case 'fx':
       return <Rows active={active} rows={[
-        { key: 'f', left: 'Transfer fee', right: zar(q.fee), tone: 'amber' },
-        { key: 'm', left: 'FX margin', right: zar(q.margin), tone: 'amber' },
-        { key: 'r', left: `Converted at ${RATE.toFixed(4)}`, right: zar(q.converted) },
+        { key: 'f', left: 'Transfer fee', right: usd(q.fee), tone: 'amber' },
+        { key: 'm', left: 'FX margin', right: usd(q.margin), tone: 'amber' },
+        { key: 'r', left: `Converted at 1 USD = ${q.corridor.rate.toFixed(2)}`, right: usd(q.converted) },
         { key: 'g', left: 'Recipient gets', right: zmw(q.receive), tone: 'hi' },
       ]} />;
     case 'compliance':

@@ -8,9 +8,9 @@ import { FeeCalculator } from './FeeCalculator';
 import '../styles/api.css';
 
 export function ApiShowcase() {
-  const [send, setSend] = useKeptState('send', 2000);
-  const [rawCorridor, setCorridor] = useKeptState<CorridorCode>('corridor', 'ZA');
-  const corridor: CorridorCode = rawCorridor in CORRIDORS ? rawCorridor : 'ZA';
+  const [send, setSend] = useKeptState('send', 100);
+  const [rawCorridor, setCorridor] = useKeptState<CorridorCode>('corridor', 'ZW');
+  const corridor: CorridorCode = rawCorridor in CORRIDORS ? rawCorridor : 'ZW';
   const q = useMemo(() => quote(send, corridor), [send, corridor]);
   const [copied, setCopied] = useState('');
 
