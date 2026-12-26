@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { navLinks, status } from '../content';
 import { useSmoothScroll } from '../lib/scroll';
@@ -9,6 +9,18 @@ import '../styles/nav.css';
 export function Nav({ onProduct, onKeys }: { onProduct: (p: Product) => void; onKeys: () => void }) {
   const [open, setOpen] = useState(false);
   const { scrollTo } = useSmoothScroll();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1024) setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [open]);
 
   const go = (link: (typeof navLinks)[number]) => {
     if (link.product) onProduct(link.product);
@@ -31,10 +43,10 @@ export function Nav({ onProduct, onKeys }: { onProduct: (p: Product) => void; on
           </svg>
           Wulalo
         </button>
-        <span className="pill">
+        <span className="pill" title={`${status.corridor} · ${status.state}`}>
           <span className="pulse" aria-hidden />
           <span className="pill-corridor">{status.corridor} ·</span>
-          {status.state}
+          <span>{status.state}</span>
         </span>
         <nav className="nav-links" aria-label="Main">{links}</nav>
         <Magnetic className="btn btn-small" onClick={onKeys}>Get early access</Magnetic>
@@ -48,6 +60,10 @@ export function Nav({ onProduct, onKeys }: { onProduct: (p: Product) => void; on
       <AnimatePresence>
         {open && (
           <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+            <div className="mobile-pill mono">
+              <span className="pulse" aria-hidden />
+              <span>{status.corridor} · {status.state}</span>
+            </div>
             {links}
             <button type="button" className="btn btn-primary menu-keys" onClick={() => { setOpen(false); onKeys(); }}>Get early access</button>
           </motion.nav>
