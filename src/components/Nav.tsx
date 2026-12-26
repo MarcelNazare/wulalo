@@ -50,10 +50,24 @@ export function Nav({ onProduct, onKeys }: { onProduct: (p: Product) => void; on
         </span>
         <nav className="nav-links" aria-label="Main">{links}</nav>
         <Magnetic className="btn btn-small" onClick={onKeys}>Get early access</Magnetic>
-        <button type="button" className="burger" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
-          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
-          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
-            <path d={open ? 'M5 5 L17 17 M17 5 L5 17' : 'M3 7 H19 M3 15 H19'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <button
+          type="button"
+          className="burger"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            {open ? (
+              <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            ) : (
+              <>
+                <line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                <line x1="4" y1="17" x2="20" y2="17" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </>
+            )}
           </svg>
         </button>
       </div>

@@ -1,19 +1,131 @@
-.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(8, 10, 14, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(35, 44, 59, 0.6); }
-.nav-row { display: flex; align-items: center; gap: clamp(10px, 1.5vw, 18px); height: 64px; min-width: 0; }
-.logo { display: flex; align-items: center; gap: 8px; flex: none; font: 700 1.3rem var(--display); letter-spacing: -0.02em; white-space: nowrap; }
-.pill { display: inline-flex; align-items: center; gap: 7px; flex: 0 1 auto; min-width: 0; padding: 4px 11px; border-radius: 99px; border: 1px solid var(--line); font: 500 0.72rem var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pill-corridor { overflow: hidden; text-overflow: ellipsis; }
-.pulse { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); animation: pulse 1.8s ease-out infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 181, 71, 0.7); } 100% { box-shadow: 0 0 0 9px rgba(255, 181, 71, 0); } }
-.nav-links { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); margin-inline: auto; min-width: 0; }
-.nav-link { color: var(--muted); font-size: 0.9rem; white-space: nowrap; transition: color 0.2s; }
-.nav-link:hover { color: var(--text); }
-.nav-row > .btn-small { flex: none; }
-.burger { display: none; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 8px; }
-.burger:hover { background: var(--surface); }
-.mobile-pill { display: none; }
-.menu-keys { display: none; }
-.mobile-menu { display: none; }
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  background: rgba(8, 10, 14, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(35, 44, 59, 0.65);
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1.5vw, 18px);
+  height: 64px;
+  min-width: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font: 700 1.3rem var(--display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font: 500 0.72rem var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill-corridor {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pulse {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 181, 71, 0.7); }
+  100% { box-shadow: 0 0 0 9px rgba(255, 181, 71, 0); }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.nav-link {
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.nav-row > .btn-small {
+  flex: none;
+}
+
+.burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  position: relative;
+  z-index: 2;
+}
+
+.burger svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: var(--text);
+  stroke: currentColor;
+}
+
+.burger:hover {
+  background: var(--surface-2);
+  border-color: var(--muted);
+}
+
+.mobile-pill {
+  display: none;
+}
+
+.menu-keys {
+  display: none;
+}
+
+.mobile-menu {
+  display: none;
+}
 
 /* Standard laptops (1024px–1239px): compact pill so all 5 nav links fit without crowding */
 @media (max-width: 1239px) {
@@ -27,7 +139,7 @@
   .nav-links { display: none; }
   .pill { margin-right: auto; }
   .pill-corridor { display: inline; }
-  .burger { display: grid; }
+  .burger { display: inline-flex; margin-left: 0; }
   .mobile-menu {
     display: grid;
     gap: 2px;
@@ -72,15 +184,15 @@
   }
 }
 
-/* Phones: move CTA into menu for a clean top bar */
-@media (max-width: 520px) {
+/* Phones: hide top-bar CTA (it lives full-width inside the menu) */
+@media (max-width: 560px) {
   .nav-row { gap: 10px; }
   .nav-row > .btn-small { display: none; }
+  .burger { margin-left: auto; }
   .mobile-menu .menu-keys { display: inline-flex; width: 100%; margin-top: 14px; }
 }
 
-/* Very small phones: hide pill from top bar (still visible inside menu) */
-@media (max-width: 359px) {
+/* Very small phones: hide top-bar pill (still shown inside the menu) */
+@media (max-width: 380px) {
   .nav .pill { display: none; }
-  .logo { margin-right: auto; }
 }
